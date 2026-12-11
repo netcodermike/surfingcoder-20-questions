@@ -28,3 +28,5 @@ Run the model checks with Node.js 22 or newer.
 ```sh
 node --test
 ```
+
+Choose a category before a round if you want a smaller deck. The prompt shows how many matching answers remain, and explains whether a round ended from conflicting clues, rejected guesses, or the question limit.

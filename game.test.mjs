@@ -40,3 +40,13 @@ test('skips consume turns, the last turn is a guess, and undo restores the guess
   history.pop();
   assert.deepEqual(nextTurn(history), turn);
 });
+
+test('category games only consider their own deck and distinguish rejection from conflicting clues', () => {
+  const animalCount = subjects.filter(subject => subject.group === 'animals').length;
+  assert.equal(nextTurn([], 'animals').matches, animalCount);
+  const rejected = subjects.filter(subject => subject.group === 'animals')
+    .map(subject => ({ turn: { kind: 'guess', subject }, answer: 'no' }));
+  assert.equal(nextTurn(rejected, 'animals').reason, 'rejected');
+  const impossible = [{ turn: { kind: 'clue', key: 'animals' }, answer: 'no' }];
+  assert.deepEqual(nextTurn(impossible, 'animals'), { kind: 'lost', matches: 0, reason: 'conflict' });
+});
